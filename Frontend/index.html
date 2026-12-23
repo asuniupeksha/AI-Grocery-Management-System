@@ -15,7 +15,17 @@
             <ul class="nav-links">
                 <li><a href="#">Home</a></li>
                 <li><a href="#">Products</a></li>
-                <li><a href="#">Cart</a></li>
+                <li>
+                    <button id="cartBtn" class="cart-btn" type="button">
+                        <svg class="cart-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span>Cart</span>
+                        <span id="cartCount" class="cart-badge">0</span>
+                    </button>
+                </li>
                 <li><a href="#">Login</a></li>
                 <li><a href="#" class="btn-register">Register</a></li>
             </ul>
@@ -25,59 +35,81 @@
     <!-- ===== HERO SECTION ===== -->
     <section class="hero">
         <h1>Fresh Groceries Delivered to Your Doorstep</h1>
-        <p>Shop online and get AI-powered product recommendations.</p>
         <div class="search-bar">
-            <input type="text" placeholder="Search for products...">
-            <button>Search</button>
+            <input type="text" id="searchInput" placeholder="Search for products...">
+            <button id="searchBtn">Search</button>
         </div>
     </section>
 
     <!-- ===== FEATURED PRODUCTS ===== -->
     <section class="products">
         <h2>Featured Products</h2>
-        <div class="product-grid">
+        <div class="product-grid" id="productGrid">
 
-            <div class="product-card">
+            <div class="product-card" data-name="Fresh Milk" data-price="350">
                 <img src="images/milk.jpg" alt="Fresh Milk" class="product-image">
                 <h3>Fresh Milk</h3>
                 <p class="price">Rs. 350</p>
-                <button class="btn-add">Add to Cart</button>
+                <button class="btn-add" type="button">Add to Cart</button>
             </div>
 
-            <div class="product-card">
+            <div class="product-card" data-name="Whole Wheat Bread" data-price="220">
                 <img src="images/bread.jpg" alt="Whole Wheat Bread" class="product-image">
                 <h3>Whole Wheat Bread</h3>
                 <p class="price">Rs. 220</p>
-                <button class="btn-add">Add to Cart</button>
+                <button class="btn-add" type="button">Add to Cart</button>
             </div>
 
-            <div class="product-card">
+            <div class="product-card" data-name="Basmati Rice (1kg)" data-price="490">
                 <img src="images/rice.jpg" alt="Basmati Rice" class="product-image">
                 <h3>Basmati Rice (1kg)</h3>
                 <p class="price">Rs. 490</p>
-                <button class="btn-add">Add to Cart</button>
+                <button class="btn-add" type="button">Add to Cart</button>
             </div>
 
-            <div class="product-card">
+            <div class="product-card" data-name="Fresh Eggs (10 pcs)" data-price="520">
                 <img src="images/eggs.jpg" alt="Fresh Eggs" class="product-image">
                 <h3>Fresh Eggs (10 pcs)</h3>
                 <p class="price">Rs. 520</p>
-                <button class="btn-add">Add to Cart</button>
+                <button class="btn-add" type="button">Add to Cart</button>
             </div>
 
         </div>
+        <p id="noResults" class="no-results">No products found. Try another search.</p>
     </section>
 
-    <!-- ===== AI ASSISTANT PLACEHOLDER ===== -->
-    <button class="ai-assistant-btn" title="AI Shopping Assistant">
+    <!-- ===== CART OVERLAY + DRAWER ===== -->
+    <div id="cartOverlay" class="cart-overlay"></div>
+
+    <aside id="cartDrawer" class="cart-drawer" aria-label="Shopping Cart">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button id="closeCartBtn" class="cart-close-btn" type="button">Close</button>
+        </div>
+
+        <div id="cartItemsContainer" class="cart-items">
+            <p class="cart-empty">Your cart is empty.</p>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Total</span>
+                <strong id="cartTotal">Rs. 0</strong>
+            </div>
+            <button id="checkoutBtn" class="checkout-btn" type="button">Checkout</button>
+        </div>
+    </aside>
+
+    <!-- ===== AI ASSISTANT BUTTON ===== -->
+    <button class="ai-assistant-btn" title="AI Shopping Assistant" type="button">
         <img src="images/chatbot.png" alt="AI Shopping Assistant">
     </button>
 
     <!-- ===== FOOTER ===== -->
     <footer class="footer">
         <p>© 2026 FreshCart – AI-Powered Online Grocery Management System</p>
-       
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
